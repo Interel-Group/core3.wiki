@@ -1,4 +1,4 @@
-System configuration is split into three objects:
+System configuration is based on [Lightbend's Config](https://github.com/typesafehub/config) and it is split into three objects:
 
 ## Static - ```core3.config.StaticConfig```
 Configuration is loaded once at startup; any changes made after that require a restart of the application.
