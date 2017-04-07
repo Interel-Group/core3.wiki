@@ -24,11 +24,11 @@ make PREFIX=/opt/redis install
 
 ## Configure
 ```
-touch /opt/redis/<org>/com-<org>-redis.sh
 # ... add service script ...
+touch /opt/redis/<org>/com-<org>-redis.sh
 
-touch /opt/redis/<org>/core.conf
 # ... add Redis config ...
+touch /opt/redis/<org>/core.conf
 
 chown -R redis.redis /opt/redis
 sudo chmod 700 /opt/redis/<org>/com-<org>-redis.sh
