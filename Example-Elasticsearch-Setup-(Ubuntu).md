@@ -15,8 +15,8 @@ tar --strip-components=1 -xvf elasticsearch-5.1.4.tar.gz
 ```
 ## Configure
 ```
-touch /opt/elasticsearch/<org>/com-<org>-elasticsearch.sh
 # ... add service script ...
+touch /opt/elasticsearch/<org>/com-<org>-elasticsearch.sh
 
 # edit /opt/elasticsearch/config/elasticsearch.yml
 
