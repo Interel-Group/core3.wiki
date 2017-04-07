@@ -83,7 +83,7 @@ class Module extends AbstractModule with ScalaModule {
 #### JSON-based
 ##### [CouchDB](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/json/CouchDB.scala)
 
-With [static configuration](Config):
+With static configuration:
 ```javascript
 server.static {
   
@@ -112,7 +112,7 @@ server.static {
 
 > Elasticsearch can be used as a normal data store or for search (or both)
 
-With [static configuration](Config):
+With static configuration:
 ```javascript
 server.static {
   
@@ -152,7 +152,7 @@ server.static {
 
 ##### [Redis](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/json/Redis.scala)
 
-With [static configuration](Config):
+With static configuration:
 ```javascript
 server.static {
   
@@ -181,7 +181,7 @@ server.static {
 
 > Solr can only be used for search
 
-With [static configuration](Config):
+With static configuration:
 ```javascript
 server.static {
   
@@ -211,7 +211,7 @@ server.static {
 #### SQL-based (slick)
 ##### [MariaDB](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/sql/MariaDB.scala)
 
-With [static configuration](Config):
+With static configuration:
 ```javascript
 server.static {
   
@@ -242,7 +242,7 @@ server.static {
 
 > A ```DistributedCache``` requires another DAL for persistence
 
-With [static configuration](Config):
+With static configuration:
 ```javascript
 server.static {
   
