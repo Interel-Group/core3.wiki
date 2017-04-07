@@ -236,6 +236,8 @@ server.static {
 #### In-memory
 ##### [MemoryOnly](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/memory/MemoryOnlyDB.scala)
 
+> **Warning:** This DAL offers no persistence at all and is (probably) only useful for testing!
+
 > No configuration is needed
 
 ##### [DistributedCache](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/memory/DistributedCache.scala)
