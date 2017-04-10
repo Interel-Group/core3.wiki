@@ -99,3 +99,26 @@ object Group extends JSONContainerViewCompanion {
 3. Done
 
 > For complete container view implementations, see the [core views package](https://github.com/Interel-Group/core3/tree/master/src/main/scala/core3/database/views/core).
+
+### Container Query Data
+The ``ContainerQueryData`` class describes how to retrieve the data for a specific view field:
+```scala
+/**
+  * Class for storing container query configuration data.
+  *
+  * @param queryType       the query type to be performed
+  * @param containerType   the container type to query
+  * @param customQueryName the name of a custom query to execute (required, if query type is 'Custom')
+  * @param queryParams     the parameters to use for the query (required, if query type is 'Custom')
+  * @param withFilter      a function to be used for filtering the query results
+  */
+case class ContainerQueryData(
+  queryType: QueryType,
+  containerType: ContainerType,
+  customQueryName: Option[String],
+  queryParams: Option[Map[String, String]],
+  withFilter: Option[(Container) => Boolean]) {
+}
+```
+
+> **Note:** Performing generic queries and filtering on them should be avoided as that retrieves all containers for the specified type.
