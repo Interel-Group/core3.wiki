@@ -103,6 +103,18 @@ trait SearchContainerCompanion extends JSONContainerCompanion {
 
 2. Extend the appropriate trait (``MutableContainer`` or ``ImmutableContainer``) and define all container fields
 ```scala
+import core3.database
+import core3.database.containers._
+import core3.database.{ContainerType, ObjectID, RevisionID, RevisionSequenceNumber}
+import core3.utils.Time._
+import core3.utils._
+import play.api.libs.json._
+import slick.jdbc.MySQLProfile.api._
+import slick.jdbc.MySQLProfile.backend.DatabaseDef
+import slick.jdbc.SQLActionBuilder
+
+import scala.concurrent.{ExecutionContext, Future}
+
 case class Group(
   shortName: String,
   var name: String,
@@ -125,6 +137,18 @@ case class Group(
 
 3. Decide on the container's target DBs and extend the appropriate companion traits:
 ```scala
+import core3.database
+import core3.database.containers._
+import core3.database.{ContainerType, ObjectID, RevisionID, RevisionSequenceNumber}
+import core3.utils.Time._
+import core3.utils._
+import play.api.libs.json._
+import slick.jdbc.MySQLProfile.api._
+import slick.jdbc.MySQLProfile.backend.DatabaseDef
+import slick.jdbc.SQLActionBuilder
+
+import scala.concurrent.{ExecutionContext, Future}
+
 object Group
   extends JSONContainerCompanion        //adds support for JSON-based DBs
     with SlickContainerCompanionImpl[(  //adds support for SQL DBs
