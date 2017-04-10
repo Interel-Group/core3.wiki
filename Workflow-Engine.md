@@ -50,3 +50,25 @@ For the ``update`` and ``delete`` lists, additional revision checks are performe
 4. Update all containers in ``update``
 
 > **Note:** If a workflow marked as ``readOnly`` provides any output data (i.e. it's trying to make changes), the execution fails and no data is committed.
+
+### Static configuration:
+```javascript
+server.static {
+  
+  ...
+
+  //core3.workflows.WorkflowEngineComponent
+  engine {
+    //Available options (not case sensitive):
+    //- No transactions logged -> 'Never' or 'Off'
+    //- All transactions logged -> 'Always' or 'RW'
+    //- Only Read transcations logged -> 'OnReadOnly' or 'RO' or 'Read'
+    //- Only Write transactions logged -> 'OnWriteOnly' or 'WO' or 'Write'
+    storeLogs = "OnWriteOnly" // [Never (Off), OnReadOnly (RO, Read), OnWriteOnly (WO, Write), Always (RW)]
+    requestTimeout = 5 //in seconds
+  }
+
+  ...
+
+}
+```
