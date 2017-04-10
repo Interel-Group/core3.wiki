@@ -6,8 +6,20 @@ Containers represent data going in and out of the data layer and, usually, each 
 
 ![LocalUser and Container Traits](https://ibin.co/3IZFe6ycft1B.png)
 
+```scala
+//Base container trait
+trait Container {
+  val id: ObjectID
+  val objectType: ContainerType
+}
+```
+
 #### Immutable
 Useful for storing data that does not change, such as logs or data snapshots.
+
+```scala
+trait ImmutableContainer extends Container
+```
 
 #### Mutable
 Used for everything else and has the following additional pieces of information:
@@ -17,6 +29,16 @@ Used for everything else and has the following additional pieces of information:
 * ``updatedBy`` - ID of the user that performed the last update
 * ``revision`` - Unique ID used for ensuring data integrity
 * ``revisionNumber`` - Sequential ID used for ensuring data integrity and tracking the number of changes to an object
+
+```scala
+trait MutableContainer extends Container {
+  val created: Timestamp
+  var updated: Timestamp
+  var updatedBy: String
+  var revision: RevisionID
+  var revisionNumber: RevisionSequenceNumber
+}
+```
 
 #### Companion Objects
 A container class' companion object is used for converting the container to and from the format a DB expects.
