@@ -1,6 +1,9 @@
 ### Overview
 The data management of a core3 application is based around two main concepts: [database abstraction layers](https://github.com/Interel-Group/core3/wiki/Databases) and **containers**. In addition to that, there are [views](https://github.com/Interel-Group/core3/wiki/Views) which can be used to further process and group data coming from the databases.
 
+### Example containers
+All core containers can be found [here](https://github.com/Interel-Group/core3/tree/master/src/main/scala/core3/database/containers/core).
+
 ### Containers
 Containers represent data going in and out of the data layer and, usually, each one maps to a distinct entity in one or more DBs (for example, table row in MariaDB or a document in CouchDB). Each container has at least an ``id`` and a ``containerType``, used for identifying an object across all DBs.
 
@@ -165,5 +168,3 @@ object Group
 }
 ```
 4. Done
-
-> For complete container implementations, see the [core containers package](https://github.com/Interel-Group/core3/tree/master/src/main/scala/core3/database/containers/core).
