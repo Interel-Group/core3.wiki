@@ -1,0 +1,38 @@
+### Overview
+Transaction logs are used for storing data about the operations the workflow engine is performing, including the state of the affected data before and after each operation. They are useful for tracking / auditing of changes and include the following pieces of information:
+
+* Workflow Name
+* Request ID
+* Request Parameters
+* Input Data (as requested by the workflow)
+* Initiating User
+* Result
+* State (``STARTED``, ``COMPLETED_SUCCESSFUL``, ``COMPLETED_FAILED``)
+* Timestamp
+
+> **Note:** The data and parameters may be omitted if the workflow marks them as sensitive (for example, storing passwords in the transaction logs can compromise user security, so they are marked as sensitive). In such cases, the data and/or parameters will be marked as ``redacted``.
+
+### Options
+Deciding when to store transaction logs is controlled by the ``server.static.engine.storeLogs`` parameter (see example below) with the following options:
+
+* ``Never`` - No transaction logs are stored
+* ``OnReadOnly`` - Only transaction logs for workflows marked as 'read-only' are stored
+* ``OnWriteOnly`` - Only transaction logs for workflows not marked as 'read-only' are stored
+* ``Always`` - All workflows generate transaction logs
+
+### Example configuration
+```javascript
+server.static {
+  
+  ...
+
+  //core3.workflows.WorkflowEngineComponent
+  engine {
+    storeLogs = "OnWriteOnly" // [Never (Off), OnReadOnly (RO, Read), OnWriteOnly (WO, Write), Always (RW)]
+    requestTimeout = 5 //in seconds
+  }
+
+  ...
+
+}
+```
