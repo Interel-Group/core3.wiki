@@ -23,9 +23,15 @@ class Module extends AbstractModule with ScalaModule {
 
   @Provides
   @Singleton
-  def provideComponentManager(system: ActorSystem, engine: WorkflowEngine, db: DatabaseAbstractionLayer)(implicit ec: ExecutionContext): ComponentManager = {
+  def provideComponentManager(
+    system: ActorSystem,
+    engine: WorkflowEngine,
+    db: DatabaseAbstractionLayer
+  )(implicit ec: ExecutionContext): ComponentManager = {
     val managerConfig = StaticConfig.get.getConfig("manager")
-    implicit val timeout = Timeout(managerConfig.getInt("requestTimeout").seconds)
+    implicit val timeout = Timeout(
+      managerConfig.getInt("requestTimeout").seconds
+    )
 
     new ComponentManager(
       system.actorOf(
