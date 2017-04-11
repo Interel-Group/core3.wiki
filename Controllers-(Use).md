@@ -30,11 +30,13 @@ import play.api.libs.ws.WSClient
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class System @Inject()(ws: WSClient, cache: CacheApi/*... some other dependencies ...*/)
+class System @Inject()(ws: WSClient, cache: CacheApi /*...*/)
   extends ClientController(
     ws,
     cache,
-    StaticConfig.get.getConfig("security.authentication.clients.<SOME_AUTH0_CLIENT_NAME>")
+    StaticConfig.get.getConfig(
+      "security.authentication.clients.<SOME_AUTH0_CLIENT_NAME>"
+    )
   ) {
 
   def root() = PublicAction(
@@ -85,12 +87,12 @@ The [Auth0 Authorization](https://auth0.com/docs/extensions/authorization-extens
 ```
 # Routes
 
-GET     /                                       controllers.System.root
-GET     /public                                 controllers.System.public
-GET     /internal                               controllers.System.internal
-GET     /system/login                           controllers.System.loginPage
-POST    /system/login                           controllers.System.login
-GET     /system/logout                          controllers.System.logout
+GET     /                 controllers.System.root
+GET     /public           controllers.System.public
+GET     /internal         controllers.System.internal
+GET     /system/login     controllers.System.loginPage
+POST    /system/login     controllers.System.login
+GET     /system/logout    controllers.System.logout
 ```
 
 #### Service - ``controllers/System.scala``
@@ -105,14 +107,15 @@ import play.api.cache.CacheApi
 
 import scala.concurrent.Future
 
-class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer/*... some other dependencies ...*/)
+class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer /*...*/)
   extends ClientController(
     cache,
-    StaticConfig.get.getConfig("security.authentication.clients.<SOME_LOCAL_AUTH_CLIENT_NAME>"),
+    StaticConfig.get.getConfig(
+      "security.authentication.clients.<SOME_LOCAL_AUTH_CLIENT_NAME>"
+    ),
     db
   ) {
 
-  //Example page showcasing redirecting based on whether the user is authenticated or not
   def root() = PublicAction(
     { (request, user) => implicit val r = request
       user match {
@@ -122,14 +125,12 @@ class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer/*... some o
     }
   )
 
-  //Example page showcasing different rendering based on whether the user is authenticated or not
   def public() = PublicAction(
     { (request, user) => implicit val r = request
       //... do some work ...
     }
   )
 
-  //Example page available to authenticated users only
   def internal() = AuthorizedAction(
     "test:view",
     okHandler = { (request, user) => implicit val r = request
@@ -137,7 +138,6 @@ class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer/*... some o
     }
   )
 
-  //Login page handler that redirects to "/", if the user has already logged in.
   def loginPage = PublicAction(
     { (request, user) => implicit val r = request
       user match {
@@ -152,9 +152,23 @@ class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer/*... some o
     { implicit request => //success
       Future.successful(Ok(GenericResult(wasSuccessful = true).asJson))
     }, { implicit request => //not allowed
-      Future.successful(Unauthorized(GenericResult(wasSuccessful = false, message = Some(s"Invalid user and/or password")).asJson))
+      Future.successful(
+        Unauthorized(
+          GenericResult(
+            wasSuccessful = false,
+            message = Some(s"Invalid user and/or password")
+          ).asJson
+        )
+      )
     }, { implicit request => //should log in
-      Future.successful(Unauthorized(GenericResult(wasSuccessful = false, message = Some(s"Login required")).asJson))
+      Future.successful(
+        Unauthorized(
+          GenericResult(
+            wasSuccessful = false,
+            message = Some(s"Login required")
+          ).asJson
+        )
+      )
     }
   )
 
@@ -200,12 +214,16 @@ import play.api.cache.CacheApi
 import play.api.libs.ws.WSClient
 
 @Singleton
-class ClientsService @Inject()(ws: WSClient, cache: CacheApi/*... some other dependencies ...*/)
+class ClientsService @Inject()(ws: WSClient, cache: CacheApi /*...*/)
   extends ServiceController(
     ws,
     cache,
-    StaticConfig.get.getConfig("security.authentication.services.<SOME_AUTH0_API_NAME_FOR_CLIENT_SERVICE>"),
-    StaticConfig.get.getConfig("security.authentication.clients.<SOME_AUTH0_API_NAME_FOR_CLIENT_SERVICE>")
+    StaticConfig.get.getConfig(
+      "security.authentication.services.<SOME_AUTH0_API_NAME_FOR_CLIENT_SERVICE>"
+    ),
+    StaticConfig.get.getConfig(
+      "security.authentication.clients.<SOME_AUTH0_API_NAME_FOR_CLIENT_SERVICE>"
+    )
   ) {
 
   def core() = ClientAwareAction(
@@ -230,12 +248,16 @@ import play.api.cache.CacheApi
 import play.api.libs.ws.WSClient
 
 @Singleton
-class UsersService @Inject()(ws: WSClient, cache: CacheApi/*... some other dependencies ...*/)
+class UsersService @Inject()(ws: WSClient, cache: CacheApi /*...*/)
   extends ServiceController(
     ws,
     cache,
-    StaticConfig.get.getConfig("security.authentication.services.<SOME_AUTH0_API_NAME_FOR_USER_SERVICE>"),
-    StaticConfig.get.getConfig("security.authentication.clients.<SOME_AUTH0_API_NAME_FOR_USER_SERVICE>")
+    StaticConfig.get.getConfig(
+      "security.authentication.services.<SOME_AUTH0_API_NAME_FOR_USER_SERVICE>"
+    ),
+    StaticConfig.get.getConfig(
+      "security.authentication.clients.<SOME_AUTH0_API_NAME_FOR_USER_SERVICE>"
+    )
   ) {
 
   def core() = UserAwareAction(
@@ -279,10 +301,12 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.concurrent.duration._
 
 @Singleton
-class Service @Inject()(db: DatabaseAbstractionLayer, cache: CacheApi/*... some other dependencies ...*/)
+class Service @Inject()(db: DatabaseAbstractionLayer, cache: CacheApi /*...*/)
   extends ServiceController(
     cache,
-    StaticConfig.get.getConfig("security.authentication.clients.<SOME_LOCAL_AUTH_SERVICE_NAME>"),
+    StaticConfig.get.getConfig(
+      "security.authentication.clients.<SOME_LOCAL_AUTH_SERVICE_NAME>"
+    ),
     db
   ) {
 
