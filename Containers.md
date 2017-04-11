@@ -110,7 +110,7 @@ trait SearchContainerCompanion extends JSONContainerCompanion {
 ```scala
 import core3.database
 import core3.database.containers._
-import core3.database.{ContainerType, ObjectID, RevisionID, RevisionSequenceNumber}
+import core3.database._
 import core3.utils.Time._
 import core3.utils._
 import play.api.libs.json._
@@ -144,7 +144,7 @@ case class Group(
 ```scala
 import core3.database
 import core3.database.containers._
-import core3.database.{ContainerType, ObjectID, RevisionID, RevisionSequenceNumber}
+import core3.database._
 import core3.utils.Time._
 import core3.utils._
 import play.api.libs.json._
