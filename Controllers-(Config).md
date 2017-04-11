@@ -1,11 +1,11 @@
 ### Overview
 For security, all controller configuration is static ([more](https://github.com/Interel-Group/core3/wiki/Application-Config)).
 
-### Client controllers
+## Client controllers
 
 > **Warning**: Override configuration should only be used in development as it bypasses the normal login procedures! Care should also be taken not to introduce development users (created for override purposes) into production / staging environments.
 
-#### Auht0
+### Auht0
 > When a client controller is to delegate requests to a service controller (such as a workflow engine):
 > * An [authorization code grant](https://auth0.com/docs/api-auth/tutorials/authorization-code-grant) is needed. The parameters ``grantType``, ``backendClientID`` and ``backendGrantType`` are used for that purpose.
 > * For each route/resource/URI that a service provides, an API needs to be created in Auth0 (``APIs`` -> ``Create API``) and a ``Non Interactive`` client for that API (if not created automatically: ``Clients`` -> ``Create Client`` -> ``Non Interactive Clients``)
@@ -74,7 +74,7 @@ server.static {
 }
 ```
 
-#### Local
+### Local
 > **Notes:**
 > * The parameters ``instanceSalt``, ``passwordIterations`` and ``keyLength`` must be consistent between all clients and services that use the same credentials store (DB).
 > * Updating any of the above parameters will cause the existing credentials to fail all authentication attempts until all passwords are reset or the original settings are restored.
@@ -116,14 +116,63 @@ server.static {
 }
 ```
 
-### Service controllers
+## Service controllers
 
 > **Note:** Service controllers do not support override configuration.
 
-#### Auht0
+### Auht0
+Service Parameter | Found In ([Auth0 management](https://manage.auth0.com))
+--- | ---
+``API Settings`` | ``APIs`` -> ``<SOME_AUTH0_API_NAME>`` -> ``Settings``
+ | 
+``id`` | ``API Settings`` -> ``Id``
+``identifier`` | ``API Settings`` -> ``Identifier``
+``secret`` | ``API Settings`` -> ``Signing Secret``
+``secretAlgo`` | _Must be **"AES"**_
+``jwtAlgo`` | ``API Settings`` -> ``Signing Algorithm``
+``localUserTokenExpiration`` | _Defined by app but should probably match ``Token Expiration``_
+
+API Client Parameter | Found In ([Auth0 management](https://manage.auth0.com))
+--- | ---
+``Client Settings`` | ``Clients`` -> ``<SOME_AUTH0_API_CLIENT_NAME>`` -> ``Settings``
+ | 
+``clientSecret`` | ``Client Settings`` -> ``Client Secret``
+``clientSecretAlgo`` | _Must be **"AES"**_
+``jwtAlgo`` | ``Client Settings`` -> ``Advanced Settings`` -> ``OAuth`` -> ``JsonWebToken Signature Algorithm``
+``domain`` | ``Client Settings`` -> ``Domain``
+
 ```javascript
-TODO
+server.static {
+  
+  ...
+
+  security {
+    authentication {
+      services {
+        SOME_AUTH0_API_NAME {
+          id = "<some API ID>"
+          identifier = "<some identifier>"
+          secret = "<some API secret>"
+          secretAlgo = "AES"
+          jwtAlgo = "HS256"
+          localUserTokenExpiration = 15 //in minutes
+        }
+      }
+      clients {
+        SOME_AUTH0_API_CLIENT_NAME {
+          clientSecret = "<some secret>"
+          clientSecretAlgo = "AES"
+          jwtAlgo = "HS256"
+          domain = "<some domain>"
+        }
+      }
+    }
+  }
+
+  ...
+
+}
 ```
 
-#### Local
+### Local
 Configuration for a local auth service controller is the same as the configuration for a client controller, without the override support.
