@@ -1,6 +1,8 @@
 ### Overview
 The data management of a core3 application is based around two main concepts: [database abstraction layers](https://github.com/Interel-Group/core3/wiki/Databases) and **containers**. In addition to that, there are [views](https://github.com/Interel-Group/core3/wiki/Views) which can be used to further process and group data coming from the databases.
 
+> **Note:** Implicit parameters have been removed for brevity.
+
 ### Example containers
 All core containers can be found [here](https://github.com/Interel-Group/core3/tree/master/src/main/scala/core3/database/containers/core).
 
@@ -68,14 +70,14 @@ trait JSONContainerCompanion extends BasicContainerCompanion {
 Defines the methods required to convert containers to/from SQL DBs:
 ```scala
 trait SlickContainerCompanion extends BasicContainerCompanion {
-  def runCreateSchema(db: DatabaseDef)(implicit ec: ExecutionContext): Future[Boolean]
-  def runDropSchema(db: DatabaseDef)(implicit ec: ExecutionContext): Future[Boolean]
-  def runGenericQuery(query: SQLActionBuilder, db: DatabaseDef)(implicit ec: ExecutionContext): Future[Vector[Container]]
-  def runGet(objectID: ObjectID, db: DatabaseDef)(implicit ec: ExecutionContext): Future[Container]
-  def runCreate(container: Container, db: DatabaseDef)(implicit ec: ExecutionContext): Future[Boolean]
-  def runUpdate(container: MutableContainer, db: DatabaseDef)(implicit ec: ExecutionContext): Future[Boolean]
-  def runDelete(objectID: ObjectID, db: DatabaseDef)(implicit ec: ExecutionContext): Future[Boolean]
-  def runCustomQuery(queryName: String, queryParams: Map[String, String], db: DatabaseDef)(implicit ec: ExecutionContext): Future[Vector[Container]]
+  def runCreateSchema(db: DatabaseDef): Future[Boolean]
+  def runDropSchema(db: DatabaseDef): Future[Boolean]
+  def runGenericQuery(query: SQLActionBuilder, db: DatabaseDef): Future[Vector[Container]]
+  def runGet(objectID: ObjectID, db: DatabaseDef): Future[Container]
+  def runCreate(container: Container, db: DatabaseDef): Future[Boolean]
+  def runUpdate(container: MutableContainer, db: DatabaseDef): Future[Boolean]
+  def runDelete(objectID: ObjectID, db: DatabaseDef): Future[Boolean]
+  def runCustomQuery(queryName: String, queryParams: Map[String, String], db: DatabaseDef): Future[Vector[Container]]
 }
 
 trait SlickContainerCompanionImpl[ContainerTupleDef] extends SlickContainerCompanion {
