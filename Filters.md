@@ -43,9 +43,8 @@ class Module extends AbstractModule with ScalaModule {
   //... other providers ...
 
   @Provides
-  def provideMaintenanceFilter(implicit
-    mat: Materializer,
-    ec: ExecutionContext
+  def provideMaintenanceFilter(
+    implicit mat: Materializer, ec: ExecutionContext
   ): MaintenanceModeFilter = {
     //allows the /admin and /test routes to be unaffected by the maintenance
     new MaintenanceModeFilter(Vector("/admin", "/test"))
@@ -83,9 +82,8 @@ class Module extends AbstractModule with ScalaModule {
   //... other providers ...
 
   @Provides
-  def provideMetricsFilter(implicit
-    mat: Materializer,
-    ec: ExecutionContext
+  def provideMetricsFilter(
+    implicit mat: Materializer, ec: ExecutionContext
   ): MetricsFilter = {
     new MetricsFilter()
   }
@@ -127,9 +125,8 @@ class Module extends AbstractModule with ScalaModule {
   //... other providers ...
 
   @Provides
-  def provideTraceFilter(implicit
-    mat: Materializer,
-    ec: ExecutionContext
+  def provideTraceFilter(
+    implicit mat: Materializer, ec: ExecutionContext
   ): TraceFilter = {
     new TraceFilter()
   }
