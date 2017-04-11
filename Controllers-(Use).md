@@ -274,8 +274,6 @@ class UsersService @Inject()(ws: WSClient, cache: CacheApi /*...*/)
 Auth0 scopes must be created for an API via [Auth0 management](https://manage.auth0.com/) -> ``APIs`` -> ``<SOME_AUTH0_API_NAME>`` -> ``Scopes``. After that is done, a client that needs to interact with the service needs to be allowed to use those scopes and the API: [Auth0 management](https://manage.auth0.com/) -> ``APIs`` -> ``<SOME_AUTH0_API_NAME>`` -> ``Non Interactive Clients`` -> _select ``Authorized`` for the appropriate client_ -> _expand subsection_ -> ``Scopes`` -> _select the appropriate scopes_
 
 ### Local
-With the local auth provider, 
-
 #### ``conf/routes``
 ```
 # Routes
