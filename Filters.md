@@ -16,7 +16,9 @@ class Module extends AbstractModule with ScalaModule {
   //... other providers ...
 
   @Provides
-  def provideCompressionFilter(implicit mat: Materializer): CompressionFilter = {
+  def provideCompressionFilter(
+    implicit mat: Materializer
+  ): CompressionFilter = {
     //allows html and json content above 1400 bytes to be compressed
     new CompressionFilter(Vector("text/html", "application/json"), 1400)
   }
@@ -34,13 +36,17 @@ import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
 import net.codingwell.scalaguice.ScalaModule
+import scala.concurrent.ExecutionContext
 
 class Module extends AbstractModule with ScalaModule {
 
   //... other providers ...
 
   @Provides
-  def provideMaintenanceFilter(implicit mat: Materializer, ec: ExecutionContext): MaintenanceModeFilter = {
+  def provideMaintenanceFilter(implicit
+    mat: Materializer,
+    ec: ExecutionContext
+  ): MaintenanceModeFilter = {
     //allows the /admin and /test routes to be unaffected by the maintenance
     new MaintenanceModeFilter(Vector("/admin", "/test"))
   }
@@ -70,13 +76,17 @@ import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
 import net.codingwell.scalaguice.ScalaModule
+import scala.concurrent.ExecutionContext
 
 class Module extends AbstractModule with ScalaModule {
 
   //... other providers ...
 
   @Provides
-  def provideMetricsFilter(implicit mat: Materializer, ec: ExecutionContext): MetricsFilter = {
+  def provideMetricsFilter(implicit
+    mat: Materializer,
+    ec: ExecutionContext
+  ): MetricsFilter = {
     new MetricsFilter()
   }
 
@@ -110,13 +120,17 @@ import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
 import net.codingwell.scalaguice.ScalaModule
+import scala.concurrent.ExecutionContext
 
 class Module extends AbstractModule with ScalaModule {
 
   //... other providers ...
 
   @Provides
-  def provideTraceFilter(implicit mat: Materializer, ec: ExecutionContext): TraceFilter = {
+  def provideTraceFilter(implicit
+    mat: Materializer,
+    ec: ExecutionContext
+  ): TraceFilter = {
     new TraceFilter()
   }
 
