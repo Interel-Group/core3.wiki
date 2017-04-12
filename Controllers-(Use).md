@@ -1,4 +1,4 @@
-> Controllers: [**Basics**](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) | **Use** | [**Config**](https://github.com/Interel-Group/core3/wiki/Controllers-(config))
+> Controllers: [**Basics**](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) | **Use** | [**Config**](https://github.com/Interel-Group/core3/wiki/Controllers-(config)) | [**Service Requests**](https://github.com/Interel-Group/core3/wiki/Service-Requests) | [**Users & Tokens**](https://github.com/Interel-Group/core3/wiki/Users,-Tokens-and-Passwords)
 
 ### Overview
 Some other useful bits of information:
