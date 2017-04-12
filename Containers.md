@@ -45,6 +45,38 @@ trait MutableContainer extends Container {
 }
 ```
 
+##### ``var``s and ``val``s in container definitions
+It is generally [not](https://github.com/alexandru/scala-best-practices/blob/master/sections/2-language-rules.md#25-must-not-use-var-inside-a-case-class) a good idea to use ``var``s when defining a case class. The core containers, however, do use ``var``s to distinguish between members that *should* be updatable and members that *should not*. The intention is for it be a reminder to the developer and no functionality depends on it (except for the members inherited with the ``MutableContainer`` trait).
+
+```scala
+import core3.database.containers.core.Group
+import core3.database.dals.DatabaseAbstractionLayer
+
+val db: DatabaseAbstractionLayer = ...
+val group: Group = ...
+group.name = "new name"
+
+//compiler and logical error the itemsType must not change
+group.itemsType = "SomeOtherContainerType"
+
+db.updateObject(group)
+```
+
+It is, of course, possible to "update" the ``val`` members by using the ``copy`` method of the case class and sending the new object to the DB.
+
+```scala
+import core3.database.containers.core.Group
+import core3.database.dals.DatabaseAbstractionLayer
+
+val db: DatabaseAbstractionLayer = ...
+val group: Group = ...
+
+//logical error (the itemsType must not change) but not a compiler error
+val newGroup = group.copy(itemsType = "SomeOtherContainerType")
+
+db.updateObject(newGroup)
+```
+
 #### Companion Objects
 A container class' companion object is used for converting the container to and from the format a DB expects.
 
