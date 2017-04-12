@@ -51,6 +51,58 @@ For the ``update`` and ``delete`` lists, additional revision checks are performe
 
 > **Note:** If a workflow marked as ``readOnly`` provides any output data (i.e. it's trying to make changes), the execution fails and no data is committed.
 
+### Example engine provider:
+```scala
+import akka.actor.ActorSystem
+import akka.util.Timeout
+import com.google.inject.{AbstractModule, Provides, Singleton}
+import core3.config.StaticConfig
+import core3.database.dals.DatabaseAbstractionLayer
+import core3.workflows._
+import net.codingwell.scalaguice.ScalaModule
+
+import scala.concurrent.ExecutionContext
+import scala.concurrent.duration._
+
+class Module extends AbstractModule with ScalaModule {
+
+  ...
+
+  @Provides
+  @Singleton
+  def provideEngine(system: ActorSystem, db: DatabaseAbstractionLayer)
+    (implicit ec: ExecutionContext): WorkflowEngine = {
+    val engineConfig = StaticConfig.get.getConfig("engine")
+    implicit val timeout = Timeout(engineConfig.getInt("requestTimeout").seconds)
+    val workflows = Seq(
+      definitions.SystemCreateGroup,
+      definitions.SystemCreateLocalUser,
+      definitions.SystemDeleteGroup,
+      definitions.SystemDeleteLocalUser,
+      definitions.SystemQueryGroups,
+      definitions.SystemQueryLocalUsers,
+      definitions.SystemQueryTransactionLogs,
+      definitions.SystemUpdateGroup,
+      definitions.SystemUpdateLocalUserMetadata,
+      definitions.SystemUpdateLocalUserPassword,
+      definitions.SystemUpdateLocalUserPermissions
+    )
+
+    new WorkflowEngine(
+      system.actorOf(
+        WorkflowEngineComponent.props(
+          workflows,
+          db,
+          StoreTransactionLogs.fromString(engineConfig.getString("storeLogs"))
+        )
+      )
+    )
+  }
+
+  ...
+}
+```
+
 ### Static configuration:
 ```javascript
 server.static {
