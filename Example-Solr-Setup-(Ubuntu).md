@@ -1,3 +1,6 @@
+> Setup: [**Elasticsearch**](https://github.com/Interel-Group/core3/wiki/Example-Elasticsearch-Setup-(Ubuntu)) |
+[**Redis**](https://github.com/Interel-Group/core3/wiki/Example-Redis-Setup-(Ubuntu)) | **Solr**
+
 These are example steps for setting up a Solr instance on Ubuntu. They will create a user ```solr```, download version 6.3.0, install it under ```/opt/solr``` and add config under ```/opt/solr/<org>```.
 
 > ```<org>``` should be replaced with some identifier (your organization, user, etc).
