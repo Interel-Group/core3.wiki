@@ -1,3 +1,5 @@
+> Controllers: [**Basics**](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) | **Use** | [**Config**](https://github.com/Interel-Group/core3/wiki/Controllers-(config))
+
 ### Overview
 Some other useful bits of information:
 * [Controllers - Basics](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics))
