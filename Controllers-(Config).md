@@ -1,3 +1,5 @@
+> Controllers: [**Basics**](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) | [**Use**](https://github.com/Interel-Group/core3/wiki/Controllers-(Use)) | **Config**
+
 ### Overview
 For security, all controller configuration is static ([more](https://github.com/Interel-Group/core3/wiki/Application-Config)).
 
