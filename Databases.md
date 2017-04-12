@@ -1,3 +1,5 @@
+> Data: **Databases** | [**Containers**](https://github.com/Interel-Group/core3/wiki/Containers) | [**Views**](https://github.com/Interel-Group/core3/wiki/Views)
+
 ### Overview
 The data management of a core3 application is based around two main concepts: **database abstraction layers** and [containers](https://github.com/Interel-Group/core3/wiki/Containers). In addition to that, there are [views](https://github.com/Interel-Group/core3/wiki/Views) which can be used to further process and group data coming from the databases.
 
