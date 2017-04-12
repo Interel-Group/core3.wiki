@@ -1,3 +1,7 @@
+> Setup: **Elasticsearch** |
+ [**Redis**](https://github.com/Interel-Group/core3/wiki/Example-Redis-Setup-(Ubuntu)) | 
+[**Solr**](https://github.com/Interel-Group/core3/wiki/Example-Solr-Setup-(Ubuntu))
+
 These are example steps for setting up an Elasticsearch instance on Ubuntu. They will create a user ```elasticsearch```, download version 5.1.4, install it under ```/opt/elasticsearch``` and add config under ```/opt/elasticsearch/config/```.
 
 > ```<org>``` should be replaced with some identifier (your organization, user, etc).
