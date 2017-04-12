@@ -1,3 +1,5 @@
+> Setup: [**Elasticsearch**](https://github.com/Interel-Group/core3/wiki/Example-Elasticsearch-Setup-(Ubuntu)) |  **Redis** | [**Solr**](https://github.com/Interel-Group/core3/wiki/Example-Solr-Setup-(Ubuntu))
+
 These are example steps for setting up a Redis instance on Ubuntu. They will create a user ```redis```, download version 3.2.5, install it under ```/opt/redis``` and add config under ```/opt/redis/<org>```.
 
 > ```<org>``` should be replaced with some identifier (your organization, user, etc).
