@@ -31,7 +31,9 @@ trait WorkflowBase {
 ```
 
 #### ``def name: String``
-A unique name for the workflow, for example: ``"core3.workflows.definitions.SystemCreateLocalUser"``.
+A unique name for the workflow, for example: ``"SystemCreateLocalUser"``.
+
+> **Warning:** When using Auth0 as a provider, there is a 50 character limit for the [permission](https://github.com/Interel-Group/core3/wiki/Controllers-(Use)#authorization--permissions) names and the workflow name is used as a permission name. Therefore, it is best to keep names under that character limit.
 
 #### ``def readOnly: Boolean``
 Specifies whether the workflow is read-only or it makes changes. A workflow specified as read-only will not be allowed to commit data.
