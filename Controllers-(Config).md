@@ -21,6 +21,7 @@ Parameter | Found In ([Auth0 management](https://manage.auth0.com))
 ``jwtAlgo`` | ``Client Settings`` -> ``Advanced Settings`` -> ``OAuth`` -> ``JsonWebToken Signature Algorithm``
 ``domain`` | ``Client Settings`` -> ``Domain``
 ``callbackURI`` | ``Client Settings`` -> ``Allowed Callback URLs`` (should be on list; see notes)
+``logoutReturnURI`` | ``Client Settings`` -> ``Allowed Logout URLs`` (should be on list; see notes)
 ``clientId`` | ``Client Settings`` -> ``Client ID``
 ``grantType`` | _Must be **"authorization_code"**_
 ``backendClientID`` | ``Client Settings`` -> ``Advanced Settings`` -> ``OAuth`` -> ``Allowed APPs / APIs`` (see notes)
