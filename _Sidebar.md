@@ -5,6 +5,7 @@
 ### Application
 * [Structure](https://github.com/Interel-Group/core3/wiki/Application-Structure)
 * [Dependencies](https://github.com/Interel-Group/core3/wiki/Additional-Dependencies)
+* [Bootstrap](https://github.com/Interel-Group/core3/wiki/Bootstrap)
 
 ### Data
 * [Databases](https://github.com/Interel-Group/core3/wiki/Databases)
