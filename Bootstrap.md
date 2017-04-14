@@ -1,0 +1,3 @@
+During development, tests can be used for setting up an environment with all the required data for a system to work. However, that approach does not work well in production. For dealing with that, the [CLI](https://github.com/Interel-Group/core3/wiki/Application-Core#local-console) can be used along with a suitable "bootstrap" [component](https://github.com/Interel-Group/core3/wiki/Application-Core#defining-a-component) to perform the actual initialization.
+
+> A working example can be seen [here](https://github.com/Interel-Group/core3-example-engine/blob/master/app/BootstrapComponent.scala).
