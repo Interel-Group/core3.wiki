@@ -67,7 +67,7 @@ class System @Inject()(ws: WSClient, cache: CacheApi /*...*/)
     }
   )
 
-  def logout() = LogoutAction("https://<some host & port>/")
+  def logout() = LogoutAction(Some("https://<some host & port>/"))
 
 }
 ```
@@ -175,7 +175,7 @@ class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer /*...*/)
   )
 
   //Logout action handler
-  def logout() = LogoutAction("/")
+  def logout() = LogoutAction() //use default
 }
 ```
 
