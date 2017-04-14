@@ -13,7 +13,7 @@ trait ClientControllerBase[T <: UserTokenBase] extends Controller {
   def AuthorizedAction(requiredGroup: ActionGroup, ... handlers ...): Action[AnyContent]
   def PublicAction(okHandler: ...): Action[AnyContent]
   def LoginAction(... handlers ...): Action[AnyContent]
-  def LogoutAction(returnToURI: Option[String]): Action[AnyContent]
+  def LogoutAction(returnToURI: Option[String] = None): Action[AnyContent]
 }
 ```
 
