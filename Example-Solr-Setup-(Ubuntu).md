@@ -58,7 +58,7 @@ sudo update-rc.d com-<org>-solr defaults 97 03
   "authentication":{
     "class":"solr.BasicAuthPlugin",
     "credentials":{
-      "solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0=Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="
+      "solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="
     }
   },
   "authorization":{
