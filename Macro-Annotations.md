@@ -141,7 +141,7 @@ object Organization {
     override def matchCustomQuery(...): Boolean = {
       queryName match {
         case "getByName" =>
-          queryParams("name") == container.asInstanceOf[Organization].name.toString
+          queryParams("name") == container.asInstanceOf[Organization].name
         
         case _ => throw new IllegalArgumentException(
           s"Organization::matchCustomQuery > Query [$queryName] is not supported."
