@@ -10,6 +10,8 @@ Welcome to the core3 wiki!
  [Redis](https://github.com/Interel-Group/core3/wiki/Example-Redis-Setup-(Ubuntu)) | 
 [Solr](https://github.com/Interel-Group/core3/wiki/Example-Solr-Setup-(Ubuntu))
 
+> Misc: [Microsoft Graph](https://github.com/Interel-Group/core3/wiki/Microsoft-Graph)
+
 Data | Workflows | Controllers | Components
 :---: | :---: | :---: | :---:
 [Databases](https://github.com/Interel-Group/core3/wiki/Databases) | [Workflows](https://github.com/Interel-Group/core3/wiki/Workflows) | [Basics](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) | [Config](https://github.com/Interel-Group/core3/wiki/Application-Config)
