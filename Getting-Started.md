@@ -13,7 +13,7 @@ Before writing anything it might be a good idea to get to decide on your applica
 
 ### Add dependencies
 ```
-libraryDependencies += "com.interelgroup" %% "core3" % "1.1.0"
+libraryDependencies += "com.interelgroup" %% "core3" % "2.0.1"
 ```
 
 > See [Additional Dependencies](https://github.com/Interel-Group/core3/wiki/Additional-Dependencies) for other libraries you may need.
@@ -21,7 +21,7 @@ libraryDependencies += "com.interelgroup" %% "core3" % "1.1.0"
 ### Create containers
 > You don't have to use containers if your application does not need to store anything or if persistence is handled in a different way.
 
-The basic approach is to define all the fields, decide on the supported [DALs](https://github.com/Interel-Group/core3/wiki/Databases) and implement the appropriate [container companion traits](https://github.com/Interel-Group/core3/wiki/Containers#companion-objects):
+The basic approach is to define all the fields, decide on the supported [DALs](https://github.com/Interel-Group/core3/wiki/Databases) and implement the appropriate [container definition traits](https://github.com/Interel-Group/core3/wiki/Containers#container-definitions):
 
 ```scala
 import core3.database
@@ -30,9 +30,6 @@ import core3.database._
 import core3.utils.Time._
 import core3.utils._
 import play.api.libs.json._
-import slick.jdbc.MySQLProfile.api._
-import slick.jdbc.MySQLProfile.backend.DatabaseDef
-import slick.jdbc.SQLActionBuilder
 
 case class TestContainer(
   test: String,
@@ -46,14 +43,27 @@ case class TestContainer(
   override val objectType: ContainerType = "TestContainer"
 }
 
-object TestContainer
-  //with JSON support (CouchDB, Redis, Elasticsearch)
-  extends JSONContainerCompanion
-    //with Slick support (MariaDB)
-    with SlickContainerCompanionImpl[(/*... def ...*/)] {
-  private type ContainerTupleDef = (/*... def ...*/)
-
-  // ... implementation ...
+object TestContainer {
+  trait BasicDefinition extends BasicContainerDefinition {
+    override def getDatabaseName: String = "test-container"
+  
+    override def matchCustomQuery(
+      queryName: String,
+      queryParams: Map[String, String],
+      container: Container):
+    Boolean = ???
+  }
+  
+  //with Json support
+  trait JsonDefinition extends JsonContainerDefinition {
+    override def toJsonData(container: Container): JsValue = {
+      Json.toJson(container.asInstanceOf[Group])
+    }
+  
+    override def fromJsonData(data: JsValue): Container = {
+      data.as[Group]
+    }
+  }
 }
 ```
 > **Warning:** Each container must have a unique ``objectType`` for your application! This means that defining containers called ``TransactionLog``, ``LocalUser`` or ``Group`` can cause issues. You can go around that by not using [transaction logs](https://github.com/Interel-Group/core3/wiki/Transaction-Logs), not using [local auth](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) or not using groups.
@@ -79,11 +89,11 @@ import akka.util.Timeout
 import com.google.inject.{AbstractModule, Provides, Singleton}
 import core3.config.StaticConfig
 import core3.database._
-import core3.database.containers.{JSONContainerCompanion, JSONConverter, core}
+import core3.database.containers.{BasicContainerDefinition, JsonContainerDefinition, core}
 import core3.database.dals.json.Redis
 import core3.database.dals.{Core, DatabaseAbstractionLayer}
+import core3.workflows._
 import net.codingwell.scalaguice.ScalaModule
-import play.api.{Environment, Mode}
 
 import scala.concurrent.ExecutionContext
 import scala.concurrent.duration._
@@ -91,63 +101,62 @@ import scala.concurrent.duration._
 class Module extends AbstractModule with ScalaModule {
 
   ...
+    type DefsMap = Map[ContainerType, BasicContainerDefinition with JsonContainerDefinition]
 
-  @Provides
-  @Singleton
-  def provideDB(
-    environment: Environment
-  )(
-    implicit system: ActorSystem, ec: ExecutionContext
-  ): DatabaseAbstractionLayer = {
-    //creates the JSON container companion descriptor
-    val storeCompanions = Map[ContainerType, JSONContainerCompanion](
-      "Group" -> core.Group,
-      "TransactionLog" -> core.TransactionLog,
-      "LocalUser" -> core.LocalUser
-    )
-
-    //ensures that the JSON converted is
-    //properly initialized on Play reloads (in dev)
-    environment.mode match {
-      case Mode.Dev =>
-        if (!JSONConverter.isInitialized)
-          JSONConverter.initialize(storeCompanions)
-
-      case _ =>
-        JSONConverter.initialize(storeCompanions)
-    }
-
-    val storeConfig = StaticConfig.get.getConfig("database.redis")
-    implicit val timeout = Timeout(
-      StaticConfig.get.getInt("database.requestTimeout").seconds
-    )
-
-    //initializes the Redis DAL
-    val storeActor = system.actorOf(
-      Redis.props(
-        storeConfig.getString("hostname"),
-        storeConfig.getInt("port"),
-        storeConfig.getString("secret"),
-        storeConfig.getInt("connectionTimeout"),
-        storeCompanions,
-        storeConfig.getInt("databaseID"),
-        storeConfig.getInt("scanCount")
+    @Provides
+    @Singleton
+    def provideContainerDefinitions(): DefsMap = {
+      val groupDefinitions = 
+        new core.Group.BasicDefinition 
+          with core.Group.JsonDefinition
+      
+      val transactionLogDefinitions = 
+        new core.TransactionLog.BasicDefinition 
+          with core.TransactionLog.JsonDefinition
+      
+      val localUserDefinitions = 
+        new core.LocalUser.BasicDefinition 
+          with core.LocalUser.JsonDefinition
+    
+      Map(
+        "Group" -> groupDefinitions,
+        "TransactionLog" -> transactionLogDefinitions,
+        "LocalUser" -> localUserDefinitions
       )
-    )
-
-    //builds the Core DAL
-    new DatabaseAbstractionLayer(
-      system.actorOf(
-        Core.props(
-          Map(
-            "Group" -> Vector(storeActor),
-            "TransactionLog" -> Vector(storeActor),
-            "LocalUser" -> Vector(storeActor)
+    }
+  
+    @Provides
+    @Singleton
+    def provideDB(definitions: DefsMap)
+      (implicit system: ActorSystem, ec: ExecutionContext): DatabaseAbstractionLayer = {
+  
+      val storeConfig = StaticConfig.get.getConfig("database.redis")
+      implicit val timeout = Timeout(StaticConfig.get.getInt("database.requestTimeout").seconds)
+  
+      val storeActor = system.actorOf(
+        Redis.props(
+          storeConfig.getString("hostname"),
+          storeConfig.getInt("port"),
+          storeConfig.getString("secret"),
+          storeConfig.getInt("connectionTimeout"),
+          definitions,
+          storeConfig.getInt("databaseID"),
+          storeConfig.getInt("scanCount")
+        )
+      )
+  
+      new DatabaseAbstractionLayer(
+        system.actorOf(
+          Core.props(
+            Map(
+              "Group" -> Vector(storeActor),
+              "TransactionLog" -> Vector(storeActor),
+              "LocalUser" -> Vector(storeActor)
+            )
           )
         )
       )
-    )
-  }
+    }
 
   ...
 
@@ -177,9 +186,8 @@ class Module extends AbstractModule with ScalaModule {
 
   @Provides
   @Singleton
-  def provideEngine(system: ActorSystem, db: DatabaseAbstractionLayer)
-    (implicit ec: ExecutionContext): WorkflowEngine = {
-    val workflows = Seq(
+  def provideWorkflows(): Vector[WorkflowBase] = {
+    Vector(
       definitions.SystemCreateGroup,
       definitions.SystemCreateLocalUser,
       definitions.SystemDeleteGroup,
@@ -192,21 +200,28 @@ class Module extends AbstractModule with ScalaModule {
       definitions.SystemUpdateLocalUserPassword,
       definitions.SystemUpdateLocalUserPermissions
     )
-
+  }
+  
+  @Provides
+  @Singleton
+  def provideEngine(
+    system: ActorSystem,
+    workflows: Vector[WorkflowBase],
+    db: DatabaseAbstractionLayer,
+    definitions: DefsMap
+  )(implicit ec: ExecutionContext): WorkflowEngine = {
     val engineConfig = StaticConfig.get.getConfig("engine")
-    implicit val timeout = Timeout(
-      engineConfig.getInt("requestTimeout").seconds
-    )
-
+    implicit val timeout = Timeout(engineConfig.getInt("requestTimeout").seconds)
+  
     new WorkflowEngine(
       system.actorOf(
         WorkflowEngineComponent.props(
           workflows,
           db,
-          StoreTransactionLogs.fromString(
-            engineConfig.getString("storeLogs")
-          )
-        )
+          StoreTransactionLogs.fromString(engineConfig.getString("storeLogs")),
+          TransactionLogContent.WithParamsOnly,
+          TransactionLogContent.WithDataAndParams
+        )(ec, definitions)
       )
     )
   }
