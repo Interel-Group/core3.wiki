@@ -17,7 +17,6 @@ Parameter | Found In ([Auth0 management](https://manage.auth0.com))
 ``Client Settings`` | ``Clients`` -> ``<SOME_AUTH0_CLIENT_NAME>`` -> ``Settings``
  | 
 ``clientSecret``  | ``Client Settings`` -> ``Client Secret``
-``clientSecretAlgo`` | _Must be **AES**_
 ``jwtAlgo`` | ``Client Settings`` -> ``Advanced Settings`` -> ``OAuth`` -> ``JsonWebToken Signature Algorithm``
 ``domain`` | ``Client Settings`` -> ``Domain``
 ``callbackURI`` | ``Client Settings`` -> ``Allowed Callback URLs`` (should be on list; see notes)
@@ -52,7 +51,6 @@ server.static {
       clients {
         SOME_AUTH0_CLIENT_NAME {
           clientSecret = "<some secret>"
-          clientSecretAlgo = "AES"
           jwtAlgo = "HS256"
           domain = "<some domain>"
           callbackURI = "https://localhost:9000/some_callback"
@@ -131,7 +129,6 @@ Service Parameter | Found In ([Auth0 management](https://manage.auth0.com))
 ``id`` | ``API Settings`` -> ``Id``
 ``identifier`` | ``API Settings`` -> ``Identifier``
 ``secret`` | ``API Settings`` -> ``Signing Secret``
-``secretAlgo`` | _Must be **"AES"**_
 ``jwtAlgo`` | ``API Settings`` -> ``Signing Algorithm``
 ``localUserTokenExpiration`` | _Defined by app but should probably match ``Token Expiration``_
 
@@ -140,7 +137,6 @@ API Client Parameter | Found In ([Auth0 management](https://manage.auth0.com))
 ``Client Settings`` | ``Clients`` -> ``<SOME_AUTH0_API_CLIENT_NAME>`` -> ``Settings``
  | 
 ``clientSecret`` | ``Client Settings`` -> ``Client Secret``
-``clientSecretAlgo`` | _Must be **"AES"**_
 ``jwtAlgo`` | ``Client Settings`` -> ``Advanced Settings`` -> ``OAuth`` -> ``JsonWebToken Signature Algorithm``
 ``domain`` | ``Client Settings`` -> ``Domain``
 
@@ -155,16 +151,16 @@ server.static {
         SOME_AUTH0_API_NAME {
           id = "<some API ID>"
           identifier = "<some identifier>"
+          //the API secret is required on the Service/API application and optional (but recommended) on clients of the Service/API
+          //if set, the client access tokens recieved from Auth0 will be validated; if not set, signature validation is skipped
           secret = "<some API secret>"
-          secretAlgo = "AES"
-          jwtAlgo = "HS256"
-          localUserTokenExpiration = 15 //in minutes
+          jwtAlgo = "HS256"             //on Service/API application only
+          localUserTokenExpiration = 5  //in minutes; on Service/API application only
         }
       }
       clients {
         SOME_AUTH0_API_CLIENT_NAME {
           clientSecret = "<some secret>"
-          clientSecretAlgo = "AES"
           jwtAlgo = "HS256"
           domain = "<some domain>"
         }
