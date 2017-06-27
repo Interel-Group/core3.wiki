@@ -11,8 +11,6 @@ All core containers can be found [here](https://github.com/Interel-Group/core3/t
 ### Containers
 Containers represent data going in and out of the data layer and, usually, each one maps to a distinct entity in one or more DBs (for example, table row in MariaDB or a document in CouchDB). Each container has at least an ``id`` and a ``containerType``, used for identifying an object across all DBs.
 
-![LocalUser and Container Traits](https://ibin.co/3IZFe6ycft1B.png)
-
 ```scala
 //Base container trait
 trait Container {
@@ -79,53 +77,46 @@ val newGroup = group.copy(itemsType = "SomeOtherContainerType")
 db.updateObject(newGroup)
 ```
 
-#### Companion Objects
-A container class' companion object is used for converting the container to and from the format a DB expects.
+#### Container Definitions
+A container definition is used for converting object to and from the format a DB expects.
 
-##### ``BasicContainerCompanion``
+##### ``BasicContainerDefinition``
 Defines the basic methods required from all companion objects:
 ```scala
-trait BasicContainerCompanion {
+trait BasicContainerDefinition extends ContainerDefinition {
   def getDatabaseName(dataType: DataType): String
   def matchCustomQuery(queryName: String, queryParams: Map[String, String], container: Container): Boolean
 }
 ```
 
-##### ``JSONContainerCompanion``
+##### ``JsonContainerDefinition``
 Defines the methods required to convert a container object to/from JSON:
 ```scala
-trait JSONContainerCompanion extends BasicContainerCompanion {
-  def toJsonData(container: Container, format: JsonDataFormat): JsValue
+trait JsonContainerDefinition extends ContainerDefinition {
+  def toJsonData(container: Container): JsValue
   def fromJsonData(data: JsValue): Container
 }
 ```
 
-##### ``SlickContainerCompanion`` and ``SlickContainerCompanionImpl``
-Defines the methods required to convert containers to/from SQL DBs:
+##### ``SlickContainerDefinition``
+Defines the methods required to convert containers to/from Slick DBs:
 ```scala
-trait SlickContainerCompanion extends BasicContainerCompanion {
-  def runCreateSchema(db: DatabaseDef): Future[Boolean]
-  def runDropSchema(db: DatabaseDef): Future[Boolean]
-  def runGenericQuery(query: SQLActionBuilder, db: DatabaseDef): Future[Vector[Container]]
-  def runGet(objectID: ObjectID, db: DatabaseDef): Future[Container]
-  def runCreate(container: Container, db: DatabaseDef): Future[Boolean]
-  def runUpdate(container: MutableContainer, db: DatabaseDef): Future[Boolean]
-  def runDelete(objectID: ObjectID, db: DatabaseDef): Future[Boolean]
-  def runCustomQuery(queryName: String, queryParams: Map[String, String], db: DatabaseDef): Future[Vector[Container]]
-}
-
-trait SlickContainerCompanionImpl[ContainerTupleDef] extends SlickContainerCompanion {
-  protected def convertToTuple(container: Container): ContainerTupleDef
-  protected def convertFromTuple(tuple: ContainerTupleDef): Container
+trait SlickContainerDefinition extends ContainerDefinition {
+  def createSchemaAction(): DBIOAction[Unit, NoStream, Effect.Schema]
+  def dropSchemaAction(): DBIOAction[Unit, NoStream, Effect.Schema]
+  def genericQueryAction: DBIOAction[Seq[Container], NoStream, Effect.Read]
+  def getAction(objectID: ObjectID): DBIOAction[Seq[Container], NoStream, Effect.Read]
+  def createAction(container: Container): DBIOAction[Int, NoStream, Effect.Write]
+  def updateAction(container: MutableContainer): DBIOAction[Int, NoStream, Effect.Write]
+  def deleteAction(objectID: ObjectID): DBIOAction[Int, NoStream, Effect.Write]
+  def customQueryAction(queryName: String, queryParams: Map[String, String]): DBIOAction[Seq[Container], NoStream, Effect.Read]
 }
 ```
 
-> **Note:** ``SlickContainerCompanionImpl`` is the trait to be extended by container companions. ``SlickContainerCompanion`` is used by the DALs.
-
-##### ``SearchContainerCompanion``
+##### ``SearchContainerDefinition``
 Defines the methods required to convert a container to a searchable entity:
 ```scala
-trait SearchContainerCompanion extends JSONContainerCompanion {
+trait SearchContainerDefinition extends ContainerDefinition {
   def getSearchFields: Map[String, String]
 }
 ```
@@ -148,11 +139,6 @@ import core3.database._
 import core3.utils.Time._
 import core3.utils._
 import play.api.libs.json._
-import slick.jdbc.MySQLProfile.api._
-import slick.jdbc.MySQLProfile.backend.DatabaseDef
-import slick.jdbc.SQLActionBuilder
-
-import scala.concurrent.{ExecutionContext, Future}
 
 case class Group(
   shortName: String,
@@ -174,7 +160,7 @@ case class Group(
 }
 ```
 
-3. Decide on the container's target DBs and extend the appropriate companion traits:
+3. Decide on the container's target DBs and create the appropriate definitions:
 ```scala
 import core3.database
 import core3.database.containers._
@@ -182,25 +168,79 @@ import core3.database._
 import core3.utils.Time._
 import core3.utils._
 import play.api.libs.json._
-import slick.jdbc.MySQLProfile.api._
-import slick.jdbc.MySQLProfile.backend.DatabaseDef
-import slick.jdbc.SQLActionBuilder
 
-import scala.concurrent.{ExecutionContext, Future}
+object Group {
+  trait BasicDefinition extends BasicContainerDefinition {
+    override def getDatabaseName: String = "core-groups"
+  
+    override def matchCustomQuery(
+      queryName: String,
+      queryParams: Map[String, String],
+      container: Container):
+    Boolean = ???
+  }
 
-object Group
-  extends JSONContainerCompanion        //adds support for JSON-based DBs
-    with SlickContainerCompanionImpl[(  //adds support for SQL DBs
-    //Slick table row / tuple definition
-    String, String, String, String, String, java.sql.Timestamp, java.sql.Timestamp, String, String, Int
-    )] {
-  private type ContainerTupleDef = (
-    //Slick table row / tuple definition
-    String, String, String, String, String, java.sql.Timestamp, java.sql.Timestamp, String, String, Int
-    )
-
-  //... trait method implementation ...
-
+  trait JsonDefinition extends JsonContainerDefinition {
+    override def toJsonData(container: Container): JsValue = {
+      Json.toJson(container.asInstanceOf[Group])
+    }
+  
+    override def fromJsonData(data: JsValue): Container = {
+      data.as[Group]
+    }
+  }
+  
+  trait SlickDefinition extends SlickContainerDefinition {
+  
+    import profile.api._
+    import shapeless._
+    import slickless._
+  
+    private class TableDef(tag: Tag) extends Table[Group](tag, "core_groups") {
+      //... Slick table definition ...
+    }
+    
+    //... trait methods ...
+  }
 }
 ```
 4. Done
+
+#### Using meta macro annotations
+The macro annotations available in the ``core3.meta`` [package](https://github.com/Interel-Group/core3/tree/master/meta/src/main/scala/core3/meta) can be used to generate almost all of the container definitions:
+
+```scala
+import core3.database._
+import core3.database.containers._
+import core3.utils._
+import core3.meta.containers._
+import core3.meta.enums._
+
+@WithBasicContainerDefinition
+@WithJsonContainerDefinition
+@WithSlickContainerDefinition
+case class Organization(
+    var name: String,
+    var description: String,
+    organizationType: Organization.OrganizationType,
+    created: Timestamp,
+    var updated: Timestamp,
+    var updatedBy: String,
+    id: ObjectID,
+    var revision: RevisionID,
+    var revisionNumber: RevisionSequenceNumber
+  ) extends MutableContainer {
+  override val objectType: ContainerType = "Organization"
+}
+
+object Organization {
+  @DatabaseEnum
+  sealed trait OrganizationType
+  object OrganizationType {
+    case object External extends OrganizationType
+    case object Internal extends OrganizationType
+  }
+}
+```
+
+This is all the code needed to generate a complete container that support JSON and Slick databases. For more information on customizing the auto-generated code, check the [macro annotations page](https://github.com/Interel-Group/core3/wiki/Macro-Annotations).
