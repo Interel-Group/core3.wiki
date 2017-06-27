@@ -14,15 +14,14 @@ This DAL does not interact directly with any databases; it only aggregates other
 Example ```Core``` setup with Redis:
 ```scala
 import akka.actor.ActorSystem
-import akka.util.Timeout
 import com.google.inject.{AbstractModule, Provides, Singleton}
 import core3.config.StaticConfig
 import core3.database._
-import core3.database.containers.{JSONContainerCompanion, JSONConverter, core}
+import core3.database.containers.{BasicContainerDefinition, JsonContainerDefinition, core}
 import core3.database.dals.json.Redis
 import core3.database.dals.{Core, DatabaseAbstractionLayer}
+import core3.workflows._
 import net.codingwell.scalaguice.ScalaModule
-import play.api.{Environment, Mode}
 
 import scala.concurrent.ExecutionContext
 import scala.concurrent.duration._
@@ -30,52 +29,62 @@ import scala.concurrent.duration._
 class Module extends AbstractModule with ScalaModule {
 
   ...
+    type DefsMap = Map[ContainerType, BasicContainerDefinition with JsonContainerDefinition]
 
-  @Provides
-  @Singleton
-  def provideDB(environment: Environment)(implicit system: ActorSystem, ec: ExecutionContext): DatabaseAbstractionLayer = {
-    //creates the JSON container companion descriptor
-    val storeCompanions = Map[ContainerType, JSONContainerCompanion](
-      "Group" -> core.Group,
-      "TransactionLog" -> core.TransactionLog,
-      "LocalUser" -> core.LocalUser
-    )
-
-    //ensures that the JSON converted is properly initialized on Play reloads (in dev)
-    environment.mode match {
-      case Mode.Dev => if (!JSONConverter.isInitialized) JSONConverter.initialize(storeCompanions)
-      case _ => JSONConverter.initialize(storeCompanions)
-    }
-
-    val storeConfig = StaticConfig.get.getConfig("database.redis")
-    implicit val timeout = Timeout(StaticConfig.get.getInt("database.requestTimeout").seconds)
-
-    //initializes the Redis DAL
-    val storeActor = system.actorOf(
-      Redis.props(
-        storeConfig.getString("hostname"),
-        storeConfig.getInt("port"),
-        storeConfig.getString("secret"),
-        storeConfig.getInt("connectionTimeout"),
-        storeCompanions,
-        storeConfig.getInt("databaseID"),
-        storeConfig.getInt("scanCount")
+    @Provides
+    @Singleton
+    def provideContainerDefinitions(): DefsMap = {
+      val groupDefinitions = 
+        new core.Group.BasicDefinition 
+          with core.Group.JsonDefinition
+      
+      val transactionLogDefinitions = 
+        new core.TransactionLog.BasicDefinition 
+          with core.TransactionLog.JsonDefinition
+      
+      val localUserDefinitions = 
+        new core.LocalUser.BasicDefinition 
+          with core.LocalUser.JsonDefinition
+    
+      Map(
+        "Group" -> groupDefinitions,
+        "TransactionLog" -> transactionLogDefinitions,
+        "LocalUser" -> localUserDefinitions
       )
-    )
-
-    //builds the Core DAL
-    new DatabaseAbstractionLayer(
-      system.actorOf(
-        Core.props(
-          Map(
-            "Group" -> Vector(storeActor),
-            "TransactionLog" -> Vector(storeActor),
-            "LocalUser" -> Vector(storeActor)
+    }
+  
+    @Provides
+    @Singleton
+    def provideDB(definitions: DefsMap)
+      (implicit system: ActorSystem, ec: ExecutionContext): DatabaseAbstractionLayer = {
+  
+      val storeConfig = StaticConfig.get.getConfig("database.redis")
+      implicit val timeout = Timeout(StaticConfig.get.getInt("database.requestTimeout").seconds)
+  
+      val storeActor = system.actorOf(
+        Redis.props(
+          storeConfig.getString("hostname"),
+          storeConfig.getInt("port"),
+          storeConfig.getString("secret"),
+          storeConfig.getInt("connectionTimeout"),
+          definitions,
+          storeConfig.getInt("databaseID"),
+          storeConfig.getInt("scanCount")
+        )
+      )
+  
+      new DatabaseAbstractionLayer(
+        system.actorOf(
+          Core.props(
+            Map(
+              "Group" -> Vector(storeActor),
+              "TransactionLog" -> Vector(storeActor),
+              "LocalUser" -> Vector(storeActor)
+            )
           )
         )
       )
-    )
-  }
+    }
 
   ...
 
@@ -144,6 +153,8 @@ server.static {
       searchOnly = false
       coexist = false
       refreshPolicy = "NONE" // [NONE, IMMEDIATE, WAIT_UNTIL]
+      scrollSize = 10000
+      scrollExpiration = 60 //in seconds
     }
   }
 
@@ -210,8 +221,8 @@ server.static {
 }
 ```
 
-#### SQL-based (slick)
-##### [MariaDB](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/sql/MariaDB.scala)
+#### Slick / JDBC
+##### [SlickDB](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/jdbc/SlickDB.scala)
 
 With static configuration:
 ```javascript
@@ -222,8 +233,8 @@ server.static {
   database {
     requestTimeout = 5 //in seconds
 
-    //core3.database.dals.sql.MariaDB
-    mariadb {
+    //core3.database.dals.jdbc.SlickDB for MariaDB
+    slick {
       databaseName = "<some database name>"
       username = "<some user>"
       password = "<some password>"
