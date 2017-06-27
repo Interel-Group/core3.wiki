@@ -69,14 +69,34 @@ import scala.concurrent.duration._
 class Module extends AbstractModule with ScalaModule {
 
   ...
+  type DefsMap = Map[ContainerType, BasicContainerDefinition with JsonContainerDefinition]
 
   @Provides
   @Singleton
-  def provideEngine(system: ActorSystem, db: DatabaseAbstractionLayer)
-    (implicit ec: ExecutionContext): WorkflowEngine = {
-    val engineConfig = StaticConfig.get.getConfig("engine")
-    implicit val timeout = Timeout(engineConfig.getInt("requestTimeout").seconds)
-    val workflows = Seq(
+  def provideContainerDefinitions(): DefsMap = {
+    val groupDefinitions = 
+      new core.Group.BasicDefinition 
+        with core.Group.JsonDefinition
+    
+    val transactionLogDefinitions = 
+      new core.TransactionLog.BasicDefinition 
+        with core.TransactionLog.JsonDefinition
+    
+    val localUserDefinitions = 
+      new core.LocalUser.BasicDefinition 
+        with core.LocalUser.JsonDefinition
+  
+    Map(
+      "Group" -> groupDefinitions,
+      "TransactionLog" -> transactionLogDefinitions,
+      "LocalUser" -> localUserDefinitions
+    )
+  }
+
+  @Provides
+  @Singleton
+  def provideWorkflows(): Vector[WorkflowBase] = {
+    Vector(
       definitions.SystemCreateGroup,
       definitions.SystemCreateLocalUser,
       definitions.SystemDeleteGroup,
@@ -89,14 +109,28 @@ class Module extends AbstractModule with ScalaModule {
       definitions.SystemUpdateLocalUserPassword,
       definitions.SystemUpdateLocalUserPermissions
     )
-
+  }
+  
+  @Provides
+  @Singleton
+  def provideEngine(
+    system: ActorSystem,
+    workflows: Vector[WorkflowBase],
+    db: DatabaseAbstractionLayer,
+    definitions: DefsMap
+  )(implicit ec: ExecutionContext): WorkflowEngine = {
+    val engineConfig = StaticConfig.get.getConfig("engine")
+    implicit val timeout = Timeout(engineConfig.getInt("requestTimeout").seconds)
+  
     new WorkflowEngine(
       system.actorOf(
         WorkflowEngineComponent.props(
           workflows,
           db,
-          StoreTransactionLogs.fromString(engineConfig.getString("storeLogs"))
-        )
+          StoreTransactionLogs.fromString(engineConfig.getString("storeLogs")),
+          TransactionLogContent.WithParamsOnly,
+          TransactionLogContent.WithDataAndParams
+        )(ec, definitions)
       )
     )
   }
