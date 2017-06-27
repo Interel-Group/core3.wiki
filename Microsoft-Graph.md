@@ -54,20 +54,20 @@ class Module extends AbstractModule with ScalaModule {
 
 ### Use
 ```scala
-    val connection: MicrosoftGraphConnection = ...
-    
-    //https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list
-    val (resultCode, users): Future[(Int, JsValue)] =
-      connection.get("/users")
-    
-    val someUserID = ...
-    val someEventData = Json.obj(
-      ...
-    )
-    
-    //https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_post_events
-    val (resultCode, createResult): Future[(Int, JsValue)] =
-      connection.post(s"/users/$someUserID/events", Some(someEventData))
+val connection: MicrosoftGraphConnection = ...
+
+//https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_list
+val (resultCode, users): Future[(Int, JsValue)] =
+  connection.get("/users")
+
+val someUserID = ...
+val someEventData = Json.obj(
+  ...
+)
+
+//https://developer.microsoft.com/en-us/graph/docs/api-reference/v1.0/api/user_post_events
+val (resultCode, createResult): Future[(Int, JsValue)] =
+  connection.post(s"/users/$someUserID/events", Some(someEventData))
 ```
 
 ## Application Setup
