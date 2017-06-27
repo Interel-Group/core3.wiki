@@ -1,9 +1,11 @@
 > Controllers: [**Basics**](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) | [**Use**](https://github.com/Interel-Group/core3/wiki/Controllers-(Use)) | [**Config**](https://github.com/Interel-Group/core3/wiki/Controllers-(Config)) | **Service Requests** | [**Users & Tokens**](https://github.com/Interel-Group/core3/wiki/Users,-Tokens-and-Passwords)
 
 ### Overview
-A [ServiceConnection](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/http/requests/ServiceConnection.scala) is used to make requests to services built with ``core3``. Each instance can communicate with only one service at a time, so if access to more services is needed, multiple instances should be created.
+A [ServiceConnection](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/http/requests/ServiceConnection.scala) is normally used to make requests to services built with ``core3``. Each instance can communicate with only one service at a time, so if access to more services is needed, multiple instances should be created.
 
 While a ``ServiceConnection`` can also be used to communicate with a [Workflow Engine](https://github.com/Interel-Group/core3/wiki/Workflow-Engine) service, it is probably easier to use a [WorkflowEngineConnection](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/http/requests/WorkflowEngineConnection.scala) (depending on the service implementation).
+
+> Requests can be sent to Microsoft's [Graph API](https://graph.microsoft.io) via the [Graph Service Connection](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/http/requests/msgraph/ServiceConnectionComponent.scala). For more information, check the appropriate [wiki page](https://github.com/Interel-Group/core3/wiki/Microsoft-Graph).
 
 Some other useful bits of information:
 * [Controllers - Basics](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics))
@@ -11,6 +13,7 @@ Some other useful bits of information:
 * [Controllers - Use](https://github.com/Interel-Group/core3/wiki/Controllers-(Use))
 * [Example backend service](https://github.com/Interel-Group/core3-example-engine)
 * [Example frontend](https://github.com/Interel-Group/core3-example-ui)
+* [Microsoft Graph Connection](https://github.com/Interel-Group/core3/wiki/Microsoft-Graph)
 
 ### Auth0
 When using Auth0 as the auth provider, having multiple routes is only possible by having multiple controllers, as the API configuration is bound to the route (API Identifier). Below is a simple example implementation with two routes/services.
