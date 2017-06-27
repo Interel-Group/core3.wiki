@@ -11,6 +11,7 @@
 * [Databases](https://github.com/Interel-Group/core3/wiki/Databases)
 * [Containers](https://github.com/Interel-Group/core3/wiki/Containers)
 * [Views](https://github.com/Interel-Group/core3/wiki/Views)
+* _[Annotations](https://github.com/Interel-Group/core3/wiki/Macro-Annotations)_
 
 ### Workflows
 * [Workflows](https://github.com/Interel-Group/core3/wiki/Workflows)
