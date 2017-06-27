@@ -69,7 +69,7 @@ import core3.database.containers.core
 import core3.database.{ContainerType, ObjectID}
 import core3.security.UserTokenBase
 import core3.workflows._
-import play.api.libs.json.{JsArray, JsValue, Json}
+import play.api.libs.json.{JsValue, Json}
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -96,7 +96,7 @@ object SystemCreateGroup extends WorkflowBase {
       SystemAddGroupParameters(
         (rawParams \ "shortName").as[String],
         (rawParams \ "name").as[String],
-        (rawParams \ "items").as[JsArray].value.map(_.as[ObjectID]).to[Vector],
+        (rawParams \ "items").as[Vector[ObjectID]],
         (rawParams \ "itemsType").as[String]
       )
     }
@@ -110,10 +110,10 @@ object SystemCreateGroup extends WorkflowBase {
 #### What if no parameters are needed?
 Just return a ``core3.workflows.NoWorkflowParameters`` object:
 ```scala
-import core3.database.containers.{JSONConverter, JsonDataFormat, core}
+import core3.database.containers.core
 import core3.security.UserTokenBase
 import core3.workflows._
-import play.api.libs.json.{JsArray, JsValue, Json}
+import play.api.libs.json.{JsValue, Json}
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -133,7 +133,7 @@ object SystemQueryGroups extends WorkflowBase {
 Just as the parameters, input data objects are meant to define all the containers needed by the workflow and the ``loadData(...)`` function performs all the required queries and transformations.
 
 ```scala
-import core3.database.containers.{JSONConverter, JsonDataFormat, core}
+import core3.database.containers.core
 import core3.database.{ObjectID, RevisionID, RevisionSequenceNumber}
 import core3.security.UserTokenBase
 import core3.workflows._
@@ -147,7 +147,7 @@ object SystemDeleteGroup extends WorkflowBase {
 
   case class SystemDeleteGroupInputData(group: core.Group) extends InputData {
     override def asJson: JsValue = Json.obj(
-      "group" -> JSONConverter.toJsonData(group, JsonDataFormat.Full)
+      "group" -> group
     )
   }
 
@@ -204,7 +204,7 @@ import core3.database.containers.core
 import core3.database.{ContainerType, ObjectID}
 import core3.security.UserTokenBase
 import core3.workflows._
-import play.api.libs.json.{JsArray, JsValue, Json}
+import play.api.libs.json.{JsValue, Json}
 
 import scala.concurrent.{ExecutionContext, Future}
 
