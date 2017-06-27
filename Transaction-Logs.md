@@ -22,6 +22,13 @@ Deciding when to store transaction logs is controlled by the ``server.static.eng
 * ``OnWriteOnly`` - Only transaction logs for workflows not marked as 'read-only' are stored
 * ``Always`` - All workflows generate transaction logs
 
+The engine also requires ``TransactionLogContent`` to be set for 'read-only' and 'write' workflows, separately:
+
+* ``Empty`` - No data or params are stored with the transaction log
+* ``WithDataOnly`` - Only data is stored with the transaction log
+* ``WithParamsOnly`` - Only params are stored with the transaction log
+* ``WithDataAndParams`` - The full transaction log is stored
+
 ### Example configuration
 ```javascript
 server.static {
