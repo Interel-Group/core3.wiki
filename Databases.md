@@ -14,6 +14,7 @@ This DAL does not interact directly with any databases; it only aggregates other
 Example ```Core``` setup with Redis:
 ```scala
 import akka.actor.ActorSystem
+import akka.util.Timeout
 import com.google.inject.{AbstractModule, Provides, Singleton}
 import core3.config.StaticConfig
 import core3.database._
