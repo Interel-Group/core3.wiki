@@ -42,7 +42,7 @@ trait JSONContainerViewCompanion {
 #### Defining your own
 1. Extend the class trait (``ContainerView``) and define all view fields and queries: 
 ```scala
-import core3.database.containers.{Container, JSONConverter, JsonDataFormat}
+import core3.database.containers.Container
 import core3.database.views.{ContainerQueryData, ContainerView, JSONContainerViewCompanion}
 import core3.database.{ContainerType, ContainerViewType, ObjectID, containers}
 import play.api.libs.json._
@@ -74,7 +74,7 @@ case class Group(private val core: containers.core.Group) extends ContainerView 
 
 2. Extend the companion trait (``JSONContainerViewCompanion``) and define the JSON serialization methods:
 ```scala
-import core3.database.containers.{Container, JSONConverter, JsonDataFormat}
+import core3.database.containers.Container
 import core3.database.views.{ContainerQueryData, ContainerView, JSONContainerViewCompanion}
 import core3.database.{ContainerType, ContainerViewType, ObjectID, containers}
 import play.api.libs.json._
@@ -84,15 +84,9 @@ import scala.collection.mutable
 object Group extends JSONContainerViewCompanion {
   def apply(core: containers.core.Group, items: Vector[Container]) = new Group(core, items)
 
-  private val writes = Writes[Group] {
-    obj =>
-      // ... impl ...
-  }
-
-  private val reads = Reads[Group] {
-    json =>
-      // ... impl ...
-  }
+  private val writes = Json.writes[Group]
+  
+  private val reads = Json.reads[Group]
 
   def toJsonData(container: ContainerView): JsValue = Json.toJson(container.asInstanceOf[Group])(writes)
   def fromJsonData(data: JsValue): ContainerView = data.as[Group](reads)
