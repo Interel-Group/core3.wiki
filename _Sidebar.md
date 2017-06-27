@@ -36,3 +36,6 @@
 * [Elasticsearch](https://github.com/Interel-Group/core3/wiki/Example-Elasticsearch-Setup-(Ubuntu))
 * [Redis](https://github.com/Interel-Group/core3/wiki/Example-Redis-Setup-(Ubuntu))
 * [Solr](https://github.com/Interel-Group/core3/wiki/Example-Solr-Setup-(Ubuntu))
+
+### Misc
+* [Microsoft Graph](https://github.com/Interel-Group/core3/wiki/Microsoft-Graph)
