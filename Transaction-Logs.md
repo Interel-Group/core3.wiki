@@ -45,3 +45,36 @@ server.static {
 
 }
 ```
+
+## Issues with Elasticsearch
+Elasticsearch can sometimes have issues parsing the nested objects in the ``data`` and ``params`` fields, so disabling analysis on them may be needed.
+
+```javascript
+PUT /core-transaction-logs
+{  
+   "mappings":{  
+      "store":{  
+         "dynamic_templates":[  
+            {  
+               "data_not_analyzed":{  
+                  "path_match":"data",
+                  "mapping":{  
+                     "type":"object",
+                     "index":"not_analyzed"
+                  }
+               }
+            },
+            {  
+               "params_not_analyzed":{  
+                  "path_match":"params",
+                  "mapping":{  
+                     "type":"object",
+                     "index":"not_analyzed"
+                  }
+               }
+            }
+         ]
+      }
+   }
+}
+```
