@@ -13,7 +13,7 @@ Before writing anything it might be a good idea to get to decide on your applica
 
 ### Add dependencies
 ```
-libraryDependencies += "com.interelgroup" %% "core3" % "2.0.1"
+libraryDependencies += "com.interelgroup" %% "core3" % "2.0.2"
 ```
 
 > See [Additional Dependencies](https://github.com/Interel-Group/core3/wiki/Additional-Dependencies) for other libraries you may need.
