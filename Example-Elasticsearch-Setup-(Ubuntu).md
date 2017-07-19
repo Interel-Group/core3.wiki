@@ -105,7 +105,7 @@ PUT /core-transaction-logs
             },
             {  
                "params_not_analyzed":{  
-                  "path_match":"params",
+                  "path_match":"parameters",
                   "mapping":{  
                      "type":"object",
                      "index":"not_analyzed"
