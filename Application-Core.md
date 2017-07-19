@@ -11,12 +11,11 @@ import com.google.inject.{AbstractModule, Provides, Singleton}
 import core3.core.{ComponentManager, ComponentManagerActor}
 import core3.database.dals.DatabaseAbstractionLayer
 import core3.workflows.WorkflowEngine
-import net.codingwell.scalaguice.ScalaModule
 
 import scala.concurrent.ExecutionContext
 import scala.concurrent.duration._
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   ...
 
@@ -158,12 +157,11 @@ import core3.database._
 import core3.database.dals.json.Redis
 import core3.database.dals.DatabaseAbstractionLayer
 import core3.workflows._
-import net.codingwell.scalaguice.ScalaModule
 
 import scala.concurrent.ExecutionContext
 import scala.concurrent.duration._
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //.. other providers ...
 
