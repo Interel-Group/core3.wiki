@@ -1,5 +1,5 @@
 ### Overview
-For more info on Play filters check this [page](https://www.playframework.com/documentation/2.5.x/ScalaHttpFilters). A list of built-in Play filter can be found [here](https://www.playframework.com/documentation/2.5.x/Filters). ``core3`` comes with four extra filters: ``CompressionFilter``, ``MaintenanceModeFilter``, ``MetricsFilter`` and ``TraceFilter``.
+For more info on Play filters check this [page](https://www.playframework.com/documentation/2.6.x/ScalaHttpFilters). A list of built-in Play filter can be found [here](https://www.playframework.com/documentation/2.6.x/Filters). ``core3`` comes with four extra filters: ``CompressionFilter``, ``MaintenanceModeFilter``, ``MetricsFilter`` and ``TraceFilter``.
 
 ### Compression - [CompressionFilter](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/http/filters/CompressionFilter.scala)
 Extends Play's compression filter and allows the specification of minimum content size for compression to be enabled and accepts a list of content types to compress.
@@ -9,9 +9,8 @@ Extends Play's compression filter and allows the specification of minimum conten
 import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
-import net.codingwell.scalaguice.ScalaModule
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //... other providers ...
 
@@ -35,10 +34,9 @@ Allows maintenance mode to be enabled for the application, which returns a gener
 import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
-import net.codingwell.scalaguice.ScalaModule
 import scala.concurrent.ExecutionContext
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //... other providers ...
 
@@ -74,10 +72,9 @@ Allows the collection of metrics for all requests. Each request creates a JSON l
 import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
-import net.codingwell.scalaguice.ScalaModule
 import scala.concurrent.ExecutionContext
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //... other providers ...
 
@@ -117,10 +114,9 @@ Allows the collection of trace data for all requests. Each request creates a JSO
 import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides}
 import core3.http.filters._
-import net.codingwell.scalaguice.ScalaModule
 import scala.concurrent.ExecutionContext
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //... other providers ...
 
