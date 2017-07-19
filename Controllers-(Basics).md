@@ -1,7 +1,7 @@
 > Controllers: **Basics** | [**Use**](https://github.com/Interel-Group/core3/wiki/Controllers-(Use)) | [**Config**](https://github.com/Interel-Group/core3/wiki/Controllers-(config)) | [**Service Requests**](https://github.com/Interel-Group/core3/wiki/Service-Requests) | [**Users & Tokens**](https://github.com/Interel-Group/core3/wiki/Users,-Tokens-and-Passwords)
 
 ### Overview
-[Play controllers](https://www.playframework.com/documentation/2.5.x/ScalaActions) are used for performing all HTTP actions. The security features available to the controllers depend on authentication providers that are used (currently only local authentication and [Auth0](https://auth0.com/) are supported).
+[Play controllers](https://www.playframework.com/documentation/2.6.x/ScalaActions) are used for performing all HTTP actions. The security features available to the controllers depend on authentication providers that are used (currently only local authentication and [Auth0](https://auth0.com/) are supported).
 
 > **Note:** The actual handler signatures have been removed for brevity; check the ``core3.http.controllers`` package for more details.
 
