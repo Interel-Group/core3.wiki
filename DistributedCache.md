@@ -1,7 +1,7 @@
 ### Overview
 [DistributedCache](https://github.com/Interel-Group/core3/blob/master/src/main/scala/core3/database/dals/memory/DistributedCache.scala) is a database abstraction layer (DAL) that allows data ([containers](https://github.com/Interel-Group/core3/wiki/Containers)) to be cached, even when multiple instances of the application are running on multiple hosts. It uses another DAL as a **source** for populating the cache and making updates.
 
-> Based on [Akka Clusters](http://doc.akka.io/docs/akka/current/java/cluster-usage.html) 2.4.x.
+> Based on [Akka Clusters](http://doc.akka.io/docs/akka/current/java/cluster-usage.html) 2.5.x.
 
 > **Warning:** This component relies on the underlying data source to actually synchronize/replicate data between the database nodes/instances; **the ``DistributedCache`` does NOT transfer any data.**
 
