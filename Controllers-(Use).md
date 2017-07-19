@@ -27,12 +27,12 @@ import javax.inject.Inject
 
 import core3.config.StaticConfig
 import core3.http.controllers.auth0.ClientController
-import play.api.cache.CacheApi
+import play.api.cache.SyncCacheApi
 import play.api.libs.ws.WSClient
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class System @Inject()(ws: WSClient, cache: CacheApi /*...*/)
+class System @Inject()(ws: WSClient, cache: SyncCacheApi /*...*/)
   extends ClientController(
     ws,
     cache,
@@ -105,11 +105,11 @@ import core3.config.StaticConfig
 import core3.database.dals.DatabaseAbstractionLayer
 import core3.http.controllers.local.ClientController
 import core3.http.responses.GenericResult
-import play.api.cache.CacheApi
+import play.api.cache.SyncCacheApi
 
 import scala.concurrent.Future
 
-class System @Inject()(cache: CacheApi, db: DatabaseAbstractionLayer /*...*/)
+class System @Inject()(cache: SyncCacheApi, db: DatabaseAbstractionLayer /*...*/)
   extends ClientController(
     cache,
     StaticConfig.get.getConfig(
@@ -212,11 +212,11 @@ import javax.inject.{Inject, Singleton}
 import core3.config.StaticConfig
 import core3.http.controllers.auth0.ServiceController
 import play.api.mvc._
-import play.api.cache.CacheApi
+import play.api.cache.SyncCacheApi
 import play.api.libs.ws.WSClient
 
 @Singleton
-class ClientsService @Inject()(ws: WSClient, cache: CacheApi /*...*/)
+class ClientsService @Inject()(ws: WSClient, cache: SyncCacheApi /*...*/)
   extends ServiceController(
     ws,
     cache,
@@ -246,11 +246,11 @@ import core3.config.StaticConfig
 import core3.http.controllers.auth0.ServiceController
 import core3.security.UserTokenBase
 import play.api.mvc._
-import play.api.cache.CacheApi
+import play.api.cache.SyncCacheApi
 import play.api.libs.ws.WSClient
 
 @Singleton
-class UsersService @Inject()(ws: WSClient, cache: CacheApi /*...*/)
+class UsersService @Inject()(ws: WSClient, cache: SyncCacheApi /*...*/)
   extends ServiceController(
     ws,
     cache,
@@ -294,14 +294,14 @@ import core3.config.StaticConfig
 import core3.database.dals.DatabaseAbstractionLayer
 import core3.http.controllers.local.ServiceController
 import core3.security.UserTokenBase
-import play.api.cache.CacheApi
+import play.api.cache.SyncCacheApi
 import play.api.mvc._
 
 import scala.concurrent.{ExecutionContext, Future}
 import scala.concurrent.duration._
 
 @Singleton
-class Service @Inject()(db: DatabaseAbstractionLayer, cache: CacheApi /*...*/)
+class Service @Inject()(db: DatabaseAbstractionLayer, cache: SyncCacheApi /*...*/)
   extends ServiceController(
     cache,
     StaticConfig.get.getConfig(
