@@ -1,9 +1,9 @@
-``core3`` is based on ``Play 2.5.x`` and ``Akka 2.4.x``, so some familiarity with them is essential (especially Play). Here are some resources that can help you get started:
+``core3`` is based on ``Play 2.6.x`` and ``Akka 2.5.x``, so some familiarity with them is essential (especially Play). Here are some resources that can help you get started:
 
-* [Scala Play Documentation](https://www.playframework.com/documentation/2.5.x/ScalaHome)
-* [New application (Play)](https://www.playframework.com/documentation/2.5.x/NewApplication)
-* [Build overview (Play)](https://www.playframework.com/documentation/2.5.x/BuildOverview)
-* [Scala Akka Documentation](http://doc.akka.io/docs/akka/2.4/scala.html)
+* [Scala Play Documentation](https://www.playframework.com/documentation/2.6.x/ScalaHome)
+* [New application (Play)](https://www.playframework.com/documentation/2.6.x/NewApplication)
+* [Build overview (Play)](https://www.playframework.com/documentation/2.6.x/BuildOverview)
+* [Scala Akka Documentation](http://doc.akka.io/docs/akka/2.5.3/scala/)
 * [Scala Best Practices](https://github.com/alexandru/scala-best-practices)
 
 Before writing anything it might be a good idea to get to decide on your application's [structure](https://github.com/Interel-Group/core3/wiki/Application-Structure). Also, there are two example projects that can be used as a more hands-on starting point:
@@ -13,8 +13,9 @@ Before writing anything it might be a good idea to get to decide on your applica
 
 ### Add dependencies
 ```
-libraryDependencies += "com.interelgroup" %% "core3" % "2.0.2"
+libraryDependencies += "com.interelgroup" %% "core3" % "2.1.0"
 ```
+> Released for Scala 2.11 and 2.12
 
 > See [Additional Dependencies](https://github.com/Interel-Group/core3/wiki/Additional-Dependencies) for other libraries you may need.
 
@@ -238,7 +239,7 @@ Check out the [Workflow Engine](https://github.com/Interel-Group/core3/wiki/Work
 This will be the code that communicates with the outside world: renders pages, parses parameters, makes service requests, etc. You can start with the [basics](https://github.com/Interel-Group/core3/wiki/Controllers-(Basics)) then move on to [how to use](https://github.com/Interel-Group/core3/wiki/Controllers-(Use)) and [configure](https://github.com/Interel-Group/core3/wiki/Controllers-(Config)) them.
 
 ### Create UI
-Play's [template engine](https://www.playframework.com/documentation/2.5.x/ScalaTemplates) is one way to go but this part is entirely up to you.
+Play's [template engine](https://www.playframework.com/documentation/2.6.x/ScalaTemplates) is one way to go but this part is entirely up to you.
 
 ### Run It
-[PlayConsole](https://www.playframework.com/documentation/2.5.x/PlayConsole)
+[PlayConsole](https://www.playframework.com/documentation/2.6.x/PlayConsole)
