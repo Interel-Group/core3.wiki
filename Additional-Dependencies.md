@@ -2,7 +2,7 @@ Depending on your data layer setup, you may have to include one or more of the f
 
 ###### MariaDB
 ```
-libraryDependencies += "org.mariadb.jdbc" % "mariadb-java-client" % "1.5.9"
+libraryDependencies += "org.mariadb.jdbc" % "mariadb-java-client" % "2.0.3"
 ```
 
 ###### Redis
@@ -12,15 +12,16 @@ libraryDependencies += "com.github.etaty" %% "rediscala" % "1.8.0"
 
 ###### Elasticsearch
 ```
-libraryDependencies += "com.sksamuel.elastic4s" %% "elastic4s-core" % "5.1.4"
+libraryDependencies += "com.sksamuel.elastic4s" %% "elastic4s-core" % "5.4.7"
+libraryDependencies += "com.sksamuel.elastic4s" %% "elastic4s-tcp" % "5.4.7"
 ```
 
 ###### DistributedCache
 ```
 libraryDependencies ++= Seq(
-  "com.typesafe.akka" %% "akka-cluster" % "2.4.17",
-  "com.typesafe.akka" %% "akka-cluster-tools" % "2.4.17",
-  "com.github.blemale" %% "scaffeine" % "2.0.0"
+  "com.typesafe.akka" %% "akka-cluster" % "2.5.3",
+  "com.typesafe.akka" %% "akka-cluster-tools" % "2.5.3",
+  "com.github.blemale" %% "scaffeine" % "2.1.0"
 )
 ```
 
