@@ -56,7 +56,6 @@ import akka.stream.Materializer
 import com.google.inject.{AbstractModule, Provides, Singleton}
 import core3.config.StaticConfig
 import core3.http.requests.{auth0, WorkflowEngineConnection}
-import net.codingwell.scalaguice.ScalaModule
 import play.api.Environment
 import play.api.libs.ws.WSClient
 
@@ -65,7 +64,7 @@ import scala.concurrent.ExecutionContext
 //simple container class
 case class WorkflowEngineConnections(users: WorkflowEngineConnection, clients: WorkflowEngineConnection)
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //... other providers ...
 
@@ -144,13 +143,12 @@ import akka.actor.ActorSystem
 import com.google.inject.{AbstractModule, Provides, Singleton}
 import core3.config.StaticConfig
 import core3.http.requests.{WorkflowEngineConnection, local}
-import net.codingwell.scalaguice.ScalaModule
 import play.api.Environment
 import play.api.libs.ws.WSClient
 
 import scala.concurrent.ExecutionContext
 
-class Module extends AbstractModule with ScalaModule {
+class Module extends AbstractModule {
 
   //... other providers ...
 
