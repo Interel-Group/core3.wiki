@@ -2,7 +2,7 @@
  [**Redis**](https://github.com/Interel-Group/core3/wiki/Example-Redis-Setup-(Ubuntu)) | 
 [**Solr**](https://github.com/Interel-Group/core3/wiki/Example-Solr-Setup-(Ubuntu))
 
-These are example steps for setting up an Elasticsearch instance on Ubuntu. They will create a user ```elasticsearch```, download version 5.1.4, install it under ```/opt/elasticsearch``` and add config under ```/opt/elasticsearch/config/```.
+These are example steps for setting up an Elasticsearch instance on Ubuntu. They will create a user ```elasticsearch```, download version 5.4.0, install it under ```/opt/elasticsearch``` and add config under ```/opt/elasticsearch/config/```.
 
 > ```<org>``` should be replaced with some identifier (your organization, user, etc).
 
@@ -14,8 +14,8 @@ useradd -d /home/elasticsearch -m elasticsearch
 ```
 mkdir -p /opt/elasticsearch/<org>/data
 cd /opt/elasticsearch
-wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.1.4.tar.gz
-tar --strip-components=1 -xvf elasticsearch-5.1.4.tar.gz
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.4.0.tar.gz
+tar --strip-components=1 -xvf elasticsearch-5.4.0.tar.gz
 ```
 ## Configure
 ```
@@ -32,7 +32,7 @@ sudo update-rc.d com-<org>-elasticsearch defaults 97 03
 ```
 ## Tested with
 * Ubuntu 16.04
-* Elasticsearch 5.1.4
+* Elasticsearch 5.1.2, 5.3.1, 5.4.0
 
 ## Example development config
 ```
