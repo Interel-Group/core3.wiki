@@ -9,7 +9,7 @@
 
 ### Client Controllers
 ```scala
-trait ClientControllerBase[T <: UserTokenBase] extends Controller {
+trait ClientControllerBase[T <: UserTokenBase] extends InjectedController {
   def AuthorizedAction(requiredGroup: ActionGroup, ... handlers ...): Action[AnyContent]
   def PublicAction(okHandler: ...): Action[AnyContent]
   def LoginAction(... handlers ...): Action[AnyContent]
@@ -33,7 +33,7 @@ Authentication and authorization data is provided entirely by the local system v
 
 ### Service Controllers
 ```scala
-trait ServiceControllerBase[T <: UserTokenBase] extends Controller {
+trait ServiceControllerBase[T <: UserTokenBase] extends InjectedController {
   def UserAwareAction(requiredScope: ActionScope, ... handlers ...): Action[AnyContent]
   def ClientAwareAction(requiredScope: ActionScope, ... handlers ...): Action[AnyContent]
   def PublicAction(okHandler: ...): Action[AnyContent]
