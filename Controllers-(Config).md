@@ -15,8 +15,7 @@ For security, all controller configuration is static ([more](https://github.com/
 Parameter | Found In ([Auth0 management](https://manage.auth0.com))
 --- | ---
 ``Client Settings`` | ``Clients`` -> ``<SOME_AUTH0_CLIENT_NAME>`` -> ``Settings``
- | 
-``clientSecret``  | ``Client Settings`` -> ``Client Secret``
+ | ``clientSecret``  | ``Client Settings`` -> ``Client Secret``
 ``jwtAlgo`` | ``Client Settings`` -> ``Advanced Settings`` -> ``OAuth`` -> ``JsonWebToken Signature Algorithm``
 ``domain`` | ``Client Settings`` -> ``Domain``
 ``callbackURI`` | ``Client Settings`` -> ``Allowed Callback URLs`` (should be on list; see notes)
@@ -27,8 +26,7 @@ Parameter | Found In ([Auth0 management](https://manage.auth0.com))
 ``backendGrantType`` | _Must be **"urn:ietf:params:oauth:grant-type:jwt-bearer"**_
 ``localTokenExpiration`` | _Defined by app but should probably match JWT expiration (see notes)_ 
 ``scope`` | _Defined by app, but usually **"openid mail"**_
- | 
-``override.username`` | The user to authenticate as (must be in the specified Auth0 connection)
+ | ``override.username`` | The user to authenticate as (must be in the specified Auth0 connection)
 ``override.password`` | The password for the specified user (if needed)
 ``override.connection`` | The Auth0 connection to use (``Connections`` -> ``<connection type>`` -> ``<connection name>``)
 
