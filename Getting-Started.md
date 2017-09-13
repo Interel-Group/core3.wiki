@@ -10,6 +10,7 @@ Before writing anything it might be a good idea to get to decide on your applica
 
 * Backend service - [Example Engine](https://github.com/Interel-Group/core3-example-engine)
 * Frontend service - [Example UI](https://github.com/Interel-Group/core3-example-ui)
+* Combined backend & frontend service - [Example Engine + UI](https://github.com/Interel-Group/core3-example-combined)
 
 ### Add dependencies
 ```
